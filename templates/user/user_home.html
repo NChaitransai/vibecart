@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard - VibeCart{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 30px;">
+    <h2>Welcome back, {{ user_name }}!</h2>
+    <p style="color: var(--gray-600);">Explore our collection of premium items, manage your shopping cart, and track your orders.</p>
+</div>
+
+<div class="portal-grid">
+    <div class="card portal-card" style="cursor: pointer;" onclick="window.location.href='/user/products'">
+        <div class="portal-icon"><i class="fa-solid fa-store"></i></div>
+        <h3>Browse Products</h3>
+        <p style="margin-top: 10px; color: var(--gray-600);">Search for your favorite products, filter by category, and read detailed reviews.</p>
+        <a href="/user/products" class="btn btn-primary btn-sm" style="margin-top: 20px;">Browse Shop</a>
+    </div>
+
+    <div class="card portal-card" style="cursor: pointer;" onclick="window.location.href='/user/cart'">
+        <div class="portal-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+        <h3>View Cart</h3>
+        <p style="margin-top: 10px; color: var(--gray-600);">Review selected products in your cart, update quantities, and proceed to checkout.</p>
+        <a href="/user/cart" class="btn btn-primary btn-sm" style="margin-top: 20px;">View Cart</a>
+    </div>
+
+    <div class="card portal-card" style="cursor: pointer;" onclick="window.location.href='/user/my-orders'">
+        <div class="portal-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+        <h3>My Orders</h3>
+        <p style="margin-top: 10px; color: var(--gray-600);">Review your purchase history, check current order status, and download invoices.</p>
+        <a href="/user/my-orders" class="btn btn-primary btn-sm" style="margin-top: 20px;">View Orders</a>
+    </div>
+</div>
+{% endblock %}

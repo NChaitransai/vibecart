@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - Details - VibeCart{% endblock %}
+
+{% block content %}
+<div class="details-container">
+    <div class="details-img-panel">
+        {% if product.image %}
+            <img src="/static/uploads/product_images/{{ product.image }}" alt="{{ product.name }}">
+        {% else %}
+            <div style="font-size: 64px; color: var(--gray-300);"><i class="fa-regular fa-image"></i></div>
+        {% endif %}
+    </div>
+    
+    <div class="details-info-panel">
+        <span class="details-badge">{{ product.category }}</span>
+        <h2 class="details-title">{{ product.name }}</h2>
+        <div class="details-price">₹{{ product.price }}</div>
+        
+        <div class="details-desc">
+            <h4 style="margin-bottom: 8px; color: var(--gray-700);">Description</h4>
+            <p>{{ product.description }}</p>
+        </div>
+        
+        <div class="details-actions">
+            <a href="/user/add-to-cart/{{ product.product_id }}" class="btn btn-secondary" style="flex: 1;"><i class="fa-solid fa-cart-plus"></i> Add to Cart</a>
+            <form method="POST" action="/user/product/{{ product.product_id }}/action" style="flex: 1; margin: 0;">
+                <button type="submit" name="action" value="buy-now" class="btn btn-primary btn-block"><i class="fa-solid fa-bag-shopping"></i> Buy Now</button>
+            </form>
+        </div>
+        
+        <div style="margin-top: 32px; display: flex; justify-content: space-between; border-top: 1px solid var(--gray-200); padding-top: 16px;">
+            <a href="/user/products" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to Products</a>
+            <a href="/user/cart" class="btn btn-secondary btn-sm" style="color: var(--primary);"><i class="fa-solid fa-cart-shopping"></i> View Cart</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

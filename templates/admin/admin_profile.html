@@ -1,0 +1,51 @@
+{% extends "admin/admin_base.html" %}
+{% set active_page = 'profile' %}
+
+{% block title %}Admin Profile - VibeCart{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 600px;">
+    <div class="card">
+        <h2 class="card-title" style="justify-content: center;"><i class="fa-solid fa-user-gear"></i> Admin Profile</h2>
+        
+        <div class="profile-image-container">
+            {% if admin.profile_image %}
+                <img src="/static/uploads/admin_profiles/{{ admin.profile_image }}" class="profile-img-preview" alt="Profile Image">
+            {% else %}
+                <div class="profile-img-preview" style="background-color: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; font-family: var(--font-title);">
+                    {{ admin.name[0] | upper if admin.name else 'A' }}
+                </div>
+            {% endif %}
+            <p style="font-size: 14px; color: var(--gray-500);">Current Profile Photo</p>
+        </div>
+
+        <form method="POST" action="/admin/profile" enctype="multipart/form-data">
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" value="{{ admin.name }}" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" value="{{ admin.email }}" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">New Password (leave blank to keep current)</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Upload New Profile Image</label>
+                <input type="file" name="profile_image" class="form-control" accept="image/*" style="padding: 8px 12px;">
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-floppy-disk"></i> Update Profile</button>
+        </form>
+        
+        <div style="margin-top: 24px; text-align: center; border-top: 1px solid var(--gray-200); padding-top: 16px;">
+            <a href="/admin-dashboard" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

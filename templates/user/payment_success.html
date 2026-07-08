@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Success - VibeCart{% endblock %}
+
+{% block content %}
+<div class="card success-card">
+    <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+    <h2 style="color: var(--success); margin-bottom: 16px;">Payment Successful!</h2>
+    <p style="color: var(--gray-600); margin-bottom: 24px;">Thank you for your purchase. Your payment was processed successfully.</p>
+    
+    <div style="background-color: var(--gray-50); border: 1px solid var(--gray-200); padding: 16px; border-radius: var(--radius-md); text-align: left; margin-bottom: 32px; max-width: 400px; margin-left: auto; margin-right: auto;">
+        <div style="margin-bottom: 8px;"><strong style="color: var(--gray-700);">Payment ID:</strong> <code style="font-size: 14px;">{{ payment_id }}</code></div>
+        <div><strong style="color: var(--gray-700);">Order ID:</strong> <code style="font-size: 14px;">{{ order_id }}</code></div>
+    </div>
+    
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="/user/products" class="btn btn-primary"><i class="fa-solid fa-store"></i> Continue Shopping</a>
+        <a href="/user/my-orders" class="btn btn-secondary"><i class="fa-solid fa-clipboard-list"></i> View My Orders</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const fields = ['fullName', 'email', 'phone', 'address', 'city', 'state', 'pincode'];
+    fields.forEach(fieldId => {
+        sessionStorage.removeItem('checkout_' + fieldId);
+    });
+</script>
+{% endblock %}

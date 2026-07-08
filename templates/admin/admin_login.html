@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login - VibeCart{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card">
+        <h2 class="card-title"><i class="fa-solid fa-user-shield"></i> Admin Login</h2>
+        
+        <form method="POST" action="/admin-login">
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control" placeholder="admin@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-right-to-bracket"></i> Login as Admin</button>
+        </form>
+        
+        <p style="margin-top: 20px; text-align: center; font-size: 14px; color: var(--gray-600);">
+            Need an account? <a href="/admin-signup">Register Admin</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

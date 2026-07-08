@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Shipping Address - VibeCart{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 600px;">
+    <div class="card">
+        <h2 class="card-title"><i class="fa-solid fa-truck-fast"></i> Shipping Address</h2>
+        
+        <form action="/user/payment" method="GET">
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="fullName" name="name" class="form-control" placeholder="Enter Name" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Enter Email" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="text" id="phone" name="phone" class="form-control" placeholder="Enter Phone Number" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Full Address</label>
+                <textarea rows="4" id="address" name="address" class="form-control" placeholder="Street Address, Apartment, etc." required></textarea>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                    <label class="form-label">City</label>
+                    <input type="text" id="city" name="city" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">State</label>
+                    <input type="text" id="state" name="state" class="form-control" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Pincode</label>
+                <input type="text" id="pincode" name="pincode" class="form-control" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top: 24px;"><i class="fa-solid fa-credit-card"></i> Pay Now</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const fields = ['fullName', 'email', 'phone', 'address', 'city', 'state', 'pincode'];
+
+    // Load saved values from sessionStorage on page load
+    fields.forEach(fieldId => {
+        const input = document.getElementById(fieldId);
+        if (input) {
+            const savedValue = sessionStorage.getItem('checkout_' + fieldId);
+            if (savedValue) {
+                input.value = savedValue;
+            }
+            
+            // Add input event listener to save value as they type
+            input.addEventListener('input', () => {
+                sessionStorage.setItem('checkout_' + fieldId, input.value);
+            });
+        }
+    });
+</script>
+{% endblock %}

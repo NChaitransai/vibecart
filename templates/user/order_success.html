@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Order Success - VibeCart{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 40px auto; padding: 40px;">
+    <div style="text-align: center; margin-bottom: 32px;">
+        <div class="success-icon" style="font-size: 56px; color: var(--success);"><i class="fa-solid fa-circle-check"></i></div>
+        <h2 style="color: var(--success); margin-bottom: 8px;">🎉 Your Order is Confirmed!</h2>
+        <p style="color: var(--gray-600);">Thank you for shopping with <strong>VibeCart</strong>. Your order is being processed.</p>
+    </div>
+    
+    <div style="background-color: var(--gray-50); border: 1px solid var(--gray-200); padding: 20px; border-radius: var(--radius-md); margin-bottom: 32px;">
+        <h4 style="margin-bottom: 12px; font-weight: 700; color: var(--dark);"><i class="fa-solid fa-circle-info"></i> Order Information</h4>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 15px;">
+            <div><strong style="color: var(--gray-700);">Order ID:</strong> <code>#{{ order.order_id }}</code></div>
+            <div><strong style="color: var(--gray-700);">Payment ID:</strong> <code>{{ order.razorpay_payment_id }}</code></div>
+            <div><strong style="color: var(--gray-700);">Amount Paid:</strong> <span style="font-weight: 700; color: var(--primary);">₹{{ order.amount }}</span></div>
+            <div><strong style="color: var(--gray-700);">Order Date:</strong> {{ order.created_at }}</div>
+            {% if order.shipping_name %}
+            <div style="grid-column: span 2; border-top: 1px dashed var(--gray-200); padding-top: 12px; margin-top: 4px;">
+                <strong style="color: var(--gray-700);"><i class="fa-solid fa-truck-fast"></i> Shipping Address:</strong><br>
+                <span style="font-size: 14px; color: var(--gray-600); margin-top: 4px; display: inline-block;">
+                    {{ order.shipping_name }}<br>
+                    {{ order.shipping_address }}, {{ order.shipping_city }}, {{ order.shipping_state }} - {{ order.shipping_pincode }}<br>
+                    Phone: {{ order.shipping_phone }} | Email: {{ order.shipping_email }}
+                </span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 32px;">
+        <h3 style="margin-bottom: 16px; font-weight: 700;"><i class="fa-solid fa-basket-shopping"></i> Order Items</h3>
+        <div class="table-responsive" style="margin-bottom: 0;">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th style="width: 100px; text-align: center;">Quantity</th>
+                        <th style="width: 150px;">Price (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for it in items %}
+                    <tr>
+                        <td style="font-weight: 600;">{{ it.product_name }}</td>
+                        <td style="text-align: center;">{{ it.quantity }}</td>
+                        <td style="font-weight: 700; color: var(--primary);">₹{{ it.price }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; border-top: 1px solid var(--gray-200); padding-top: 24px;">
+        <a href="/user/products" class="btn btn-secondary"><i class="fa-solid fa-store"></i> Continue Shopping</a>
+        <a href="/user/my-orders" class="btn btn-secondary"><i class="fa-solid fa-clipboard-list"></i> View My Orders</a>
+        <a href="/user/download-invoice/{{ order.order_id }}" class="btn btn-primary"><i class="fa-solid fa-file-arrow-down"></i> Download Invoice (PDF)</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const fields = ['fullName', 'email', 'phone', 'address', 'city', 'state', 'pincode'];
+    fields.forEach(fieldId => {
+        sessionStorage.removeItem('checkout_' + fieldId);
+    });
+</script>
+{% endblock %}

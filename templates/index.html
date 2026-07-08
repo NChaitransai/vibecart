@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}VibeCart - The Intelligent Shopping Companion{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title">Welcome to VibeCart</h1>
+    <p class="hero-subtitle">Experience the next generation of shopping. Explore products, manage your cart, and make secure payments in seconds.</p>
+    <div class="hero-btns">
+        <a href="/user-login" class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> User Login</a>
+        <a href="/admin-login" class="btn btn-secondary"><i class="fa-solid fa-user-shield"></i> Admin Login</a>
+    </div>
+</div>
+
+<div class="portal-grid">
+    <div class="card portal-card">
+        <div class="portal-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Fast Checkout</h3>
+        <p style="margin-top: 10px; color: var(--gray-600);">Fast, secure, and hassle-free payment integration powered by Razorpay checkout.</p>
+    </div>
+    
+    <div class="card portal-card">
+        <div class="portal-icon"><i class="fa-solid fa-file-pdf"></i></div>
+        <h3>PDF Invoices</h3>
+        <p style="margin-top: 10px; color: var(--gray-600);">Instant invoice generation. Download and save clean PDF documentation for all transactions.</p>
+    </div>
+
+    <div class="card portal-card">
+        <div class="portal-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <h3>Smart Search</h3>
+        <p style="margin-top: 10px; color: var(--gray-600);">Quickly filter items by name or category to find exactly what you are looking for.</p>
+    </div>
+</div>
+{% endblock %}

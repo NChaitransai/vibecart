@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>VibeCart Invoice</title>
+    <style>
+        @page {
+            size: a4 portrait;
+            margin: 20mm;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #333333;
+            line-height: 1.4;
+        }
+        .invoice-container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .invoice-header {
+            border-bottom: 2px solid #6366f1;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6366f1;
+            margin-bottom: 5px;
+        }
+        .invoice-title {
+            font-size: 20px;
+            color: #4b5563;
+            text-align: right;
+            margin-top: -35px;
+        }
+        .details-table {
+            width: 100%;
+            margin-bottom: 30px;
+            border-collapse: collapse;
+        }
+        .details-table td {
+            padding: 6px 0;
+            vertical-align: top;
+            font-size: 13px;
+        }
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+        .items-table th {
+            background-color: #4f46e5;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
+            padding: 10px;
+            font-size: 13px;
+        }
+        .items-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+        }
+        .total-section {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        .total-amount {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+        .footer {
+            margin-top: 50px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+
+<div class="invoice-container">
+    <div class="invoice-header">
+        <div class="company-name">VibeCart</div>
+        <div class="invoice-title">INVOICE</div>
+    </div>
+
+    <table class="details-table">
+        <tr>
+            <td style="width: 50%;">
+                <strong>Billed To:</strong><br>
+                {% if order.shipping_name %}
+                    {{ order.shipping_name }}<br>
+                    {{ order.shipping_address }}<br>
+                    {{ order.shipping_city }}, {{ order.shipping_state }} - {{ order.shipping_pincode }}<br>
+                    Phone: {{ order.shipping_phone }}<br>
+                    Email: {{ order.shipping_email }}
+                {% else %}
+                    Customer ID: {{ order.user_id }}
+                {% endif %}
+            </td>
+            <td style="width: 50%; text-align: right;">
+                <strong>Invoice Details:</strong><br>
+                Order ID: #{{ order.order_id }}<br>
+                {% if order.razorpay_payment_id %}
+                    Payment ID: {{ order.razorpay_payment_id }}<br>
+                {% endif %}
+                Date: {{ order.created_at }}
+            </td>
+        </tr>
+    </table>
+
+    <h3 style="color: #1f2937; border-bottom: 1.5px solid #e5e7eb; padding-bottom: 5px; font-size: 15px;">Order Summary</h3>
+    
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th style="width: 80px; text-align: center;">Qty</th>
+                <th style="width: 120px; text-align: right;">Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for it in items %}
+            <tr>
+                <td>{{ it.product_name }}</td>
+                <td style="text-align: center;">{{ it.quantity }}</td>
+                <td style="text-align: right;">₹{{ it.price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        <strong>Grand Total: </strong>
+        <span class="total-amount">₹{{ order.amount }}</span>
+    </div>
+
+    <div class="footer">
+        Thank you for your business!<br>
+        If you have any questions about this invoice, please contact support@vibecart.com
+    </div>
+</div>
+
+</body>
+</html>

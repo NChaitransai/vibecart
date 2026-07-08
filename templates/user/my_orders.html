@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders - VibeCart{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 24px;">
+    <h2>📦 My Orders</h2>
+    <p style="color: var(--gray-600);">Track your active and past purchases.</p>
+</div>
+
+{% if not orders %}
+    <div style="text-align: center; padding: 60px 24px; color: var(--gray-500); background-color: var(--white-raw); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); max-width: 600px; margin: 0 auto;">
+        <i class="fa-solid fa-clipboard-list" style="font-size: 48px; color: var(--gray-300); margin-bottom: 16px;"></i>
+        <h3>No Orders Yet</h3>
+        <p style="margin-top: 8px; font-size: 15px;">You haven't placed any orders yet. Explore our products to make your first purchase!</p>
+        <a href="/user/products" class="btn btn-primary" style="margin-top: 20px;"><i class="fa-solid fa-store"></i> Start Shopping</a>
+    </div>
+{% else %}
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 800px; margin: 0 auto;">
+        {% for order in orders %}
+        <div class="card" style="padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gray-100); padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+                <h3 style="font-weight: 700; font-size: 18px; color: var(--dark);">Order #{{ order.order_id }}</h3>
+                <span class="product-category-badge" style="position: static; font-size: 11px; font-weight: 700; background-color: {% if order.payment_status == 'success' or order.payment_status == 'paid' %}var(--success-light){% else %}var(--accent){% endif %}; color: {% if order.payment_status == 'success' or order.payment_status == 'paid' %}#065f46{% else %}#92400e{% endif %}; border: none; padding: 4px 12px;">{{ order.payment_status | upper }}</span>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 15px; margin-bottom: 20px; color: var(--gray-700);">
+                <div><strong>Order ID:</strong> #{{ order.order_id }}</div>
+                <div><strong>Payment ID:</strong> {{ order.razorpay_payment_id if order.razorpay_payment_id else 'N/A' }}</div>
+                <div><strong>Amount:</strong> <span style="font-weight: 700; color: var(--primary);">₹{{ order.amount }}</span></div>
+                <div><strong>Date:</strong> {{ order.created_at }}</div>
+                {% if order.shipping_name or order.shipping_address %}
+                <div style="grid-column: span 2; border-top: 1px dashed var(--gray-200); padding-top: 12px; margin-top: 4px;">
+                    <strong>Shipping Address:</strong><br>
+                    <span style="font-size: 14px; color: var(--gray-600);">
+                        {{ order.shipping_name }}<br>
+                        {{ order.shipping_address }}, {{ order.shipping_city }}, {{ order.shipping_state }} - {{ order.shipping_pincode }}<br>
+                        Phone: {{ order.shipping_phone }} | Email: {{ order.shipping_email }}
+                    </span>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="/user/order-success/{{ order.order_id }}" class="btn btn-secondary btn-sm"><i class="fa-solid fa-eye"></i> View Details</a>
+                <a href="/user/download-invoice/{{ order.order_id }}" class="btn btn-secondary btn-sm" style="color: var(--primary);"><i class="fa-solid fa-file-arrow-down"></i> Download Invoice</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<div style="margin-top: 32px; border-top: 1px solid var(--gray-200); padding-top: 16px;">
+    <a href="/user-dashboard" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+{% endblock %}

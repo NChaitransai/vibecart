@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Shop Products - VibeCart{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+    <div>
+        <h2>All Products</h2>
+        <p style="color: var(--gray-600);">Browse our catalog of smart items.</p>
+    </div>
+</div>
+
+<!-- Search & Filters -->
+<div class="filters-bar" style="margin-bottom: 32px;">
+    <!-- Search Form -->
+    <form method="GET" action="/user/products" class="filter-form" style="flex: 1; max-width: 400px;">
+        <input type="text" name="search" class="search-input" placeholder="Search product..." value="{{ request.args.get('search', '') }}" style="width: 100%;">
+        <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </form>
+    
+    <!-- Category Filter -->
+    <form method="GET" action="/user/products" class="filter-form">
+        <select name="category" class="filter-select" onchange="this.form.submit()">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat.category }}" {% if request.args.get('category') == cat.category %} selected {% endif %}>
+                {{ cat.category }}
+            </option>
+            {% endfor %}
+        </select>
+        <noscript><button type="submit" class="btn btn-secondary btn-sm">Filter</button></noscript>
+    </form>
+</div>
+
+<!-- Product Grid -->
+<div class="product-grid">
+    {% if products %}
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-img-wrapper">
+                <span class="product-category-badge">{{ product.category }}</span>
+                {% if product.image %}
+                    <img src="/static/uploads/product_images/{{ product.image }}" alt="{{ product.name }}">
+                {% else %}
+                    <div style="font-size: 40px; color: var(--gray-300);"><i class="fa-regular fa-image"></i></div>
+                {% endif %}
+            </div>
+            
+            <div class="product-info">
+                <h3 class="product-title" title="{{ product.name }}">{{ product.name }}</h3>
+                <p class="product-desc-short">{{ product.description }}</p>
+                <div class="product-price">₹{{ product.price }}</div>
+                
+                <div class="product-actions">
+                    <div style="display: flex; gap: 8px;">
+                        <a href="/user/product/{{ product.product_id }}" class="btn btn-secondary btn-sm" style="flex: 1;"><i class="fa-solid fa-circle-info"></i> Details</a>
+                        <a href="/user/add-to-cart/{{ product.product_id }}" class="btn btn-secondary btn-sm" style="flex: 1; color: var(--primary);"><i class="fa-solid fa-cart-plus"></i> Add to Cart</a>
+                    </div>
+                    <form method="POST" action="/user/product/{{ product.product_id }}/action" style="margin: 0;">
+                        <button type="submit" name="action" value="buy-now" class="btn btn-primary btn-sm btn-block"><i class="fa-solid fa-bag-shopping"></i> Buy Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 60px 24px; color: var(--gray-500); background-color: var(--white-raw); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);">
+            <i class="fa-solid fa-box-open" style="font-size: 48px; color: var(--gray-300); margin-bottom: 16px;"></i>
+            <h3>No Products Found</h3>
+            <p style="margin-top: 8px; font-size: 15px;">We couldn't find any products matching your filters. Try clearing filters or searching for something else.</p>
+            <a href="/user/products" class="btn btn-secondary btn-sm" style="margin-top: 16px;">Clear Filters</a>
+        </div>
+    {% endif %}
+</div>
+
+<div style="margin-top: 32px; border-top: 1px solid var(--gray-200); padding-top: 16px;">
+    <a href="/user-dashboard" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+{% endblock %}

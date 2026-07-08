@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Verify OTP - VibeCart{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card">
+        <h2 class="card-title"><i class="fa-solid fa-key"></i> Verify Registration OTP</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: var(--gray-600);">Please check your email. An OTP has been sent to complete your registration.</p>
+        
+        <form method="POST" action="/user-verify-otp">
+            <div class="form-group">
+                <label class="form-label">Enter OTP</label>
+                <input type="text" name="otp" class="form-control" placeholder="123456" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Create Password</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-user-check"></i> Verify & Register</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

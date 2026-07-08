@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VibeCart{% endblock %}</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Premium Navbar -->
+    <header class="header-nav">
+        <div class="container header-container">
+            {% if session.admin_id %}
+                <a href="/admin-dashboard" class="brand-logo">
+                    <i class="fa-solid fa-cart-shopping"></i> VibeCart
+                    <span style="font-size: 11px; font-weight: 600; background-color: var(--primary-light); color: var(--primary); padding: 2px 8px; border-radius: var(--radius-sm); margin-left: 6px; letter-spacing: 0.5px; text-transform: uppercase;">Admin</span>
+                </a>
+            {% elif session.user_id %}
+                <a href="/user-dashboard" class="brand-logo">
+                    <i class="fa-solid fa-cart-shopping"></i> VibeCart
+                </a>
+            {% else %}
+                <a href="/" class="brand-logo">
+                    <i class="fa-solid fa-cart-shopping"></i> VibeCart
+                </a>
+            {% endif %}
+
+            <!-- Mobile menu button -->
+            <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Nav menu links -->
+            <ul class="nav-menu" id="nav-menu-list">
+                {% if session.admin_id %}
+                    <li><a href="/admin-dashboard" class="nav-link"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="/admin/item-list" class="nav-link"><i class="fa-solid fa-boxes-stacked"></i> Products</a></li>
+                    <li><a href="/admin/add-item" class="nav-link"><i class="fa-solid fa-plus"></i> Add Item</a></li>
+                    <li><a href="/admin/profile" class="nav-link"><i class="fa-solid fa-user-gear"></i> Profile</a></li>
+                    <li><a href="/admin-logout" class="nav-link nav-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                {% elif session.user_id %}
+                    <li><a href="/user-dashboard" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+                    <li><a href="/user/products" class="nav-link"><i class="fa-solid fa-store"></i> Shop</a></li>
+                    <li><a href="/user/cart" class="nav-link"><i class="fa-solid fa-cart-shopping"></i> Cart</a></li>
+                    <li><a href="/user/my-orders" class="nav-link"><i class="fa-solid fa-clipboard-list"></i> Orders</a></li>
+                    <li><a href="/user-logout" class="nav-link nav-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                {% else %}
+                    <li><a href="/user-login" class="nav-link"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+                    <li><a href="/user-register" class="nav-link"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+                    <li><a href="/admin-login" class="nav-link nav-btn"><i class="fa-solid fa-user-tie"></i> Admin Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Flash Message Display -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'danger' or category == 'error' else category if category else 'info' }}">
+                                {% if category == 'success' %}
+                                    <i class="fa-solid fa-circle-check"></i>
+                                {% elif category == 'danger' or category == 'error' %}
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                {% else %}
+                                    <i class="fa-solid fa-circle-info"></i>
+                                {% endif %}
+                                <span>{{ message }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Main block content -->
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Premium Footer -->
+    <footer class="page-footer" style="padding: 60px 0 30px 0;">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="/user/products">Shop Products</a></li>
+                        <li><a href="/user/cart">View Cart</a></li>
+                        <li><a href="/user/my-orders">My Orders</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="/user-dashboard">User Dashboard</a></li>
+                        <li><a href="/user-login">User Login</a></li>
+                        <li><a href="/admin-login">Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Tech Stack</h4>
+                    <div class="tech-badges">
+                        <span class="tech-badge">HTML</span>
+                        <span class="tech-badge">CSS</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">SQLite</span>
+                        <span class="tech-badge">bcrypt</span>
+                        <span class="tech-badge">Razorpay</span>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-size: 13px; color: var(--gray-500);">
+                <p>&copy; 2026 VibeCart. All rights reserved.</p>
+                <div class="page-footer-links" style="margin: 0; gap: 16px;">
+                    <a href="#" style="font-size: 13px;">Privacy Policy</a>
+                    <a href="#" style="font-size: 13px;">Terms of Service</a>
+                    <a href="#" style="font-size: 13px;">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Nav JavaScript -->
+    <script>
+        const toggleBtn = document.getElementById('mobile-toggle-btn');
+        const navMenu = document.getElementById('nav-menu-list');
+        if (toggleBtn && navMenu) {
+            toggleBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+                const icon = toggleBtn.querySelector('i');
+                if (navMenu.classList.contains('show')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
